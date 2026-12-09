@@ -1,4 +1,5 @@
 import { demoFetch } from './demo-api.js';
+import { resumeExample } from './resume-example.js';
 import { icon, renderStudioNavigation } from './studio-navigation.js';
 import { gates, standardChecks, runSectionBatches, projectArtifacts, repairPageReferences, repairRegressions, validatePrototype, reviewPassed } from './studio-standard.js';
 
@@ -450,7 +451,7 @@ function render() {
           <button type="button" class="delete-project" data-action="delete-${index}" aria-label="删除项目 ${escape(item.name)}">删除</button></div>`;
       }).join('') || '<p>当前筛选下暂无项目。</p>'}</section></div>
       <aside class="home-aside stack"><section class="panel"><h2>项目概览</h2><div class="metrics"><div><b>${projects.length}</b><small>项目总数</small></div><div><b>${active.length-completed}</b><small>进行中</small></div><div><b>${completed}</b><small>已交付</small></div></div></section>
-      <section class="panel"><h2>快速模板</h2><div class="stack">${button('AI PM V1.0 标准模板', 'newidea')}${button('AI 短视频工作台示例', 'example')}</div></section>
+      <section class="panel"><h2>快速模板</h2><div class="stack">${button('AI PM V1.0 标准模板', 'newidea')}<a href="./?project=demo-resume">AI 简历工作台 · 完整示例</a></div></section>
       <section class="panel"><h2>最近动态</h2><div class="stack">${projects.filter(item => item.studio_saved_at).slice(0, 4).map(item =>
         button(`<strong>${escape(item.name)}</strong><small>${escape(dateLabel(item.studio_saved_at))} 更新工作稿</small>`,
           'open-' + projects.indexOf(item))).join('') || '<p>暂无保存记录。</p>'}</div></section>
@@ -610,7 +611,8 @@ function render() {
         ${[['W','Word','可编辑文档','word'],['PDF','PDF','阅读与打印','pdf'],['M↓','Markdown','PRD 正文','markdown'],['{ }','JSON','结构化数据','json']].map(([icon, title, hint, kind]) =>
           `<li><span class="format-icon ${kind}" aria-hidden="true">${icon}</span><span><strong>${title}</strong><small>${hint}</small></span></li>`).join('')}
       </ul>
-      <div class="delivery-export-action">${button(`<strong>${icon("download")} ${snapshot ? '下载正式交付包（ZIP）' : '下载工作稿（Markdown）'}</strong><small>${snapshot ? escape(snapshot.id) + ' · 正式快照' : '无需评审 · r' + state.draftRevision}</small>`, snapshot ? 'zip' : 'draftmd', true)}</div>
+      <div class="delivery-export-action">${button(`<strong>${icon("download")} ${snapshot ? '下载正式交付包（ZIP）' : '下载工作稿（Markdown）'}</strong><small>${snapshot ? escape(snapshot.id) + ' · 正式快照' : '无需评审 · r' + state.draftRevision}</small>`, snapshot ? 'zip' : 'draftmd', true)}
+      ${project.id === resumeExample.project.id ? '<a href="./resume-example.zip" download>下载示例原始交付包（ZIP）</a>' : ''}</div>
     </section>
 </div>`;
 }

@@ -1,8 +1,15 @@
+import { resumeExample } from './resume-example.js';
+
 const storageKey = 'ai-prd-studio-demo-v1';
 const stamp = () => new Date().toISOString();
-const sample = { id: 'demo-sample', name: 'AI 短视频工作台 · 示例', updated_at: stamp(), row_version: 1, studio_stage: 1 };
-const data = JSON.parse(localStorage.getItem(storageKey) ?? 'null') ?? { projects: [sample], workspaces: {} };
+const data = JSON.parse(localStorage.getItem(storageKey) ?? 'null') ?? { projects: [], workspaces: {} };
 const save = () => localStorage.setItem(storageKey, JSON.stringify(data));
+if (!data.resumeExampleAdded) {
+  data.projects.unshift(structuredClone(resumeExample.project));
+  data.workspaces[resumeExample.project.id] = { revision: 1, state: structuredClone(resumeExample.state) };
+  data.resumeExampleAdded = true;
+  save();
+}
 const json = (value, status = 200) => Response.json(value, { status });
 const brief = ['','团队中的产品与运营人员。','减少重复整理和交接成本。','录入内容、检查结果并导出。','完成一条完整流程并取得可读的结果。','首版实现单任务输入、预览和导出。'];
 const draft = {
