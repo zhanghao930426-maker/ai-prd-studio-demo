@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI PRD Studio</title>
+<link rel="stylesheet" href="./studio.css">
+<script type="module" src="./studio.js"></script>
+<body>
+<aside class="navigation"><strong><img class="brand-mark" src="./studio-logo.png" width="33" height="33" alt=""> AI PRD Studio <small>体验版</small></strong><nav id="nav" class="studio-navigation" aria-label="工作台导航"></nav><div class="space"><span aria-hidden="true">●</span> 个人空间</div></aside>
+<main><header><p id="project"></p><h1 id="title">工作台</h1><button id="stop-ai" type="button" hidden>停止 AI 生成</button><p id="status" role="status" aria-live="polite"></p></header><div id="screen"></div></main>
+<dialog id="attachment-viewer" class="attachment-viewer" aria-labelledby="attachment-viewer-title">
+  <header><strong id="attachment-viewer-title"></strong><div class="row">
+    <button id="attachment-size" type="button" aria-pressed="false">原图大小</button>
+    <form method="dialog"><button type="submit" autofocus>关闭</button></form>
+  </div></header>
+  <div class="attachment-viewer-image"><img id="attachment-full-image" alt=""></div>
+</dialog>
+</body>
+</html>
